@@ -1,26 +1,86 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ============================================================
+   Design tokens — "quiet-luxury editorial with a data soul"
+   Light-first. Swap these six values to re-skin the whole site.
+   ============================================================ */
+@theme {
+  --color-paper: #f6f4ef;        /* warm off-white — the canvas   */
+  --color-card: #fbfaf6;         /* slightly lifted surface        */
+  --color-ink: #17130d;          /* warm near-black — primary text */
+  --color-muted: #6f6658;        /* warm grey-brown — secondary    */
+  --color-faint: #9a9184;        /* tertiary / labels              */
+  --color-line: #e4ddce;         /* hairline rules & borders       */
+  --color-accent: #1f3d34;       /* heritage green — the one accent*/
+  --color-accent-hover: #16302a;
+  --color-gold: #a98c5f;         /* reserved warm flourish         */
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-fraunces);
+  --font-sans: var(--font-inter-tight);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ---------- Base ---------- */
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-accent) 16%, transparent);
+  color: var(--color-ink);
+}
+
+/* ---------- Signature motion (pure CSS, no JS) ---------- */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.rise {
+  opacity: 0;
+  animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.draw {
+  stroke-dasharray: 1400;
+  stroke-dashoffset: 1400;
+  animation: draw 2.6s cubic-bezier(0.4, 0, 0.1, 1) 0.4s forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  .draw {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
 }
