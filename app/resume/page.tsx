@@ -8,7 +8,6 @@ import {
   skillGroups,
   achievements,
 } from "@/content/resume";
-import { PrintButton } from "@/components/print-button";
 
 export const metadata: Metadata = {
   title: "Résumé · Usman Rehan",
@@ -27,7 +26,13 @@ export default function ResumePage() {
         >
           ← Back to site
         </Link>
-        <PrintButton className="rounded-full bg-accent px-4 py-2 text-[13px] font-medium text-paper transition-colors hover:bg-accent-hover" />
+        <a
+          href="/usman-rehan-resume.pdf"
+          download="Usman-Rehan-Resume.pdf"
+          className="rounded-full bg-accent px-4 py-2 text-[13px] font-medium text-paper transition-colors hover:bg-accent-hover"
+        >
+          Download PDF
+        </a>
       </div>
 
       {/* Header */}
@@ -192,11 +197,6 @@ export default function ResumePage() {
           </dl>
         </section>
       </div>
-
-      <p className="mt-10 text-[11px] text-faint print:hidden">
-        Tip: “Download PDF” opens your browser’s print dialog. Choose “Save as
-        PDF.”
-      </p>
     </div>
   );
 }
